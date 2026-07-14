@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark font-sans transition-colors duration-500;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  @apply font-serif font-medium tracking-tight;
+  line-height: 1.08;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.eyebrow {
+  @apply flex items-center gap-2.5 text-[12.5px] font-semibold uppercase tracking-[0.18em] text-rose-deep dark:text-rose-darkDeep;
+}
+.eyebrow::before {
+  content: '';
+  @apply inline-block w-[22px] h-px bg-rose-deep dark:bg-rose-darkDeep;
+}
+
+.tag {
+  @apply text-[12.5px] font-medium text-ink-soft dark:text-ink-darkSoft bg-surface-soft dark:bg-surface-darkSoft border border-black/10 dark:border-white/10 px-3.5 py-1.5 rounded-full;
+}
+
+.card {
+  @apply bg-surface dark:bg-surface-dark border border-black/10 dark:border-white/10 rounded-xl2 shadow-soft;
+}
